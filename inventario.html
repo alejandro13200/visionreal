@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventario - Webleb</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v2.1.9/css/unicons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="section full-height">
+    <div class="container panel-wrap">
+      <div class="panel-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h4 class="panel-title mb-0">Inventario</h4>
+            <p class="panel-sub mb-0">Registrar o actualizar stock</p>
+          </div>
+          <div class="d-flex" style="gap: 20px;"> <!-- Cambié gap a 20px para más separación -->
+            <a href="menu.html" class="btn" role="button">Volver</a>
+            <a href="index.html" class="btn" role="button">Cerrar sesión</a>
+          </div>
+        </div>
+
+        <form method="post" action="#" class="needs-validation" novalidate>
+          <input type="hidden" name="idInventario" value="" />
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <i class="input-icon uil uil-box"></i>
+                <select class="form-style" name="idProducto" required>
+                  <option value="">Seleccione producto (FK)</option>
+                  <option value="1">Camiseta básica</option>
+                  <option value="2">Jean bota recta</option>
+                  <option value="3">Pantaloneta sport</option>
+                </select>
+              </div>
+
+              <div class="form-group mt-3">
+                <i class="input-icon uil uil-layer-group"></i>
+                <input class="form-style" type="number" name="stockActual" placeholder="Stock actual" min="0" required>
+              </div>
+
+              <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn">Guardar inventario</button>
+                <button type="reset" class="btn" style="background:#1f2029;color:#ffeba7;border:1px solid rgba(255,235,167,0.06)">Limpiar</button>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <h5 class="panel-title" style="font-size:16px;">Resumen</h5>
+              <p class="panel-sub">Últimos movimientos / stock</p>
+
+              <table class="table table-sm" style="color:#c4c3ca;">
+                <thead>
+                  <tr>
+                    <th>Producto</th><th>StockActual</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Camiseta básica</td><td>12</td></tr>
+                  <tr><td>Jean bota recta</td><td>6</td></tr>
+                  <tr><td>Pantaloneta sport</td><td>20</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){ 'use strict'
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms).forEach(function(form){
+        form.addEventListener('submit', function(event){
+          if (!form.checkValidity()) { event.preventDefault(); event.stopPropagation(); }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+  </script>
+</body>
+</html>

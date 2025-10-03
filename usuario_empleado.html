@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Empleado - Webleb</title>
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v2.1.9/css/unicons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="section full-height">
+    <div class="container panel-wrap">
+      <div class="panel-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h4 class="panel-title mb-0">Panel - Empleado</h4>
+            <p class="panel-sub mb-0">Acciones rápidas para empleados</p>
+          </div>
+          <a href="index.html" class="btn" role="button">Cerrar sesión</a>
+        </div>
+
+        <div class="row">
+          <div class="col-md-3 mb-3">
+            <div class="panel-card" style="padding:18px;">
+              <div class="text-center">
+                <img src="Usuario.png" alt="Empleado" style="width:84px;border-radius:12px;margin-bottom:12px;">
+                <h5 style="color:#ffeba7;margin-bottom:6px;">Empleado</h5>
+                <p style="color:#c4c3ca;font-size:13px;margin-bottom:12px;">Usuario activo</p>
+                <a href="index.html" class="btn" role="button">Cerrar sesión</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-9">
+            <div class="panel-card">
+              <h5 class="panel-title" style="margin-top:0;">Gestionar usuario</h5>
+              <p class="panel-sub">Crear / editar usuario</p>
+
+              <form method="post" action="#" class="needs-validation" novalidate>
+                <input type="hidden" name="idUsuario" value="" />
+
+                <div class="form-group">
+                  <i class="input-icon uil uil-user"></i>
+                  <input class="form-style" type="text" id="nombreUsuario" name="nombreUsuario" placeholder="Nombre de usuario" required>
+                </div>
+
+                <div class="form-group mt-3">
+                  <i class="input-icon uil uil-lock-alt"></i>
+                  <input class="form-style" type="password" id="contrasena" name="contrasena" placeholder="Contraseña" required>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                  <button type="submit" class="btn">Guardar usuario</button>
+                  <button type="reset" class="btn" style="background:#1f2029;color:#ffeba7;border:1px solid rgba(255,235,167,0.06)">Limpiar</button>
+                </div>
+              </form>
+
+              <hr style="border-color: rgba(255,235,167,0.04); margin:18px 0;">
+
+              <h5 class="panel-title" style="font-size:16px;">Acciones disponibles</h5>
+              <p class="panel-sub">Selecciona una acción rápida</p>
+
+                <div class="menu-grid">
+                <div class="menu-item">
+                  <a class="menu-tile" href="venta.html" role="button">
+                  <i class="icon uil uil-wallet"></i>
+                  <div class="label">Registrar venta</div>
+                  <div class="desc">Procesar una venta</div>
+                  </a>
+                </div>
+
+                <div class="menu-item">
+                  <a class="menu-tile" href="inventario.html" role="button">
+                    <i class="icon uil uil-box"></i>
+                    <div class="label">Consultar inventario</div>
+                    <div class="desc">Ver stock y detalles</div>
+                  </a>
+                </div>
+
+                <div class="menu-item">
+                  <a class="menu-tile" href="agregar_producto.html" role="button">
+                    <i class="icon uil uil-plus-circle"></i>
+                    <div class="label">Agregar producto</div>
+                    <div class="desc">Crear nuevo producto</div>
+                  </a>
+                </div>
+
+                <div class="menu-item">
+                  <a class="menu-tile" href="#" role="button" onclick="alert('Registrar apartado - implementar acción')">
+                    <i class="icon uil uil-file-plus"></i>
+                    <div class="label">Registrar apartado</div>
+                    <div class="desc">Guardar apartado de cliente</div>
+                  </a>
+                </div>
+
+                <div class="menu-item" style="flex:1 1 100%;">
+                  <a class="menu-tile" href="#" role="button" onclick="alert('Ayuda / Soporte')">
+                    <i class="icon uil uil-question-circle"></i>
+                    <div class="label">Ayuda / Soporte</div>
+                    <div class="desc">Contactar asistencia</div>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){ 'use strict'
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms).forEach(function(form){
+        form.addEventListener('submit', function(event){
+          if (!form.checkValidity()) { event.preventDefault(); event.stopPropagation(); }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+  </script>
+</body>
+</html>

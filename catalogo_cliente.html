@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - Visión Real</title>
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v2.1.9/css/unicons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="section full-height">
+    <div class="container panel-wrap">
+      <div class="panel-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h4 class="panel-title mb-0">Catálogo / Cliente</h4>
+            <p class="panel-sub mb-0">Registrar cliente o ver catálogo</p>
+          </div>
+          <div class="d-flex" style="gap: 20px;"> <!-- Cambié gap a 20px para más separación -->
+            <a href="menu.html" class="btn" role="button">Volver</a>
+            <a href="index.html" class="btn" role="button">Cerrar sesión</a>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-5">
+            <form method="post" action="#" class="needs-validation" novalidate>
+              <input type="hidden" name="idCliente" value="" />
+
+              <div class="form-group">
+                <i class="input-icon uil uil-user"></i>
+                <input class="form-style" type="text" name="nombre" placeholder="Nombre" required>
+              </div>
+
+              <div class="form-group mt-3">
+                <i class="input-icon uil uil-clipboard-notes"></i>
+                <select class="form-style" name="tipo" required>
+                  <option value="">Tipo (Natural / Jurídico)</option>
+                  <option value="Natural">Natural</option>
+                  <option value="Juridico">Jurídico</option>
+                </select>
+              </div>
+
+              <div class="form-group mt-3">
+                <i class="input-icon uil uil-phone"></i>
+                <input class="form-style" type="tel" name="telefono" placeholder="Teléfono">
+              </div>
+
+              <div class="form-group mt-3">
+                <i class="input-icon uil uil-map-pin"></i>
+                <input class="form-style" type="text" name="direccion" placeholder="Dirección">
+              </div>
+
+              <div class="form-group mt-3">
+                <i class="input-icon uil uil-at"></i>
+                <input class="form-style" type="email" name="correo" placeholder="Correo electrónico">
+              </div>
+
+              <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn">Guardar cliente</button>
+                <button type="reset" class="btn" style="background:#1f2029;color:#ffeba7;border:1px solid rgba(255,235,167,0.06)">Limpiar</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="col-md-7">
+            <h5 class="panel-title" style="font-size:16px;">Catálogo</h5>
+            <p class="panel-sub">Listado de productos público</p>
+
+            <div class="producto" style="background:transparent; border:1px solid rgba(255,235,167,0.04); padding:12px; border-radius:8px; margin-bottom:12px;">
+                <div class="info">
+                    <p><strong>Producto:</strong> Camiseta Oversize</p>
+                    <p><strong>Talla:</strong> M</p>
+                    <p><strong>Precio:</strong> $ 35.000</p>
+                    <p><strong>Cantidad disponible:</strong> 10</p>
+                </div>
+                <div class="imagen" style="text-align:center;">
+                    <img src="https://yeticolombia.com/wp-content/uploads/2022/04/DSC04633.jpg" alt="Camiseta Oversize" style="max-width:120px;border-radius:6px;">
+                </div>
+            </div>
+
+            <div class="producto" style="background:transparent; border:1px solid rgba(255,235,167,0.04); padding:12px; border-radius:8px;">
+                <div class="info">
+                    <p><strong>Producto:</strong> Jean Skinny</p>
+                    <p><strong>Talla:</strong> 30</p>
+                    <p><strong>Precio:</strong> $ 60.000</p>
+                    <p><strong>Cantidad disponible:</strong> 50</p>
+                </div>
+                <div class="imagen" style="text-align:center;">
+                    <img src="https://leclee.com.co/cdn/shop/files/LecLee_PP-97_faea9872-5047-4377-bd67-3b43d2c71152.jpg?v=1729722312" alt="Jean Skinny" style="max-width:120px;border-radius:6px;">
+                </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){ 'use strict'
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms).forEach(function(form){
+        form.addEventListener('submit', function(event){
+          if (!form.checkValidity()) { event.preventDefault(); event.stopPropagation(); }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+  </script>
+</body>
+</html>
+

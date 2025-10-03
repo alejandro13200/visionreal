@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Registrar venta - Webleb</title>
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v2.1.9/css/unicons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="section full-height">
+    <div class="container panel-wrap">
+      <div class="panel-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h4 class="panel-title mb-0">Registro de Venta</h4>
+            <p class="panel-sub mb-0">Complete los datos de la orden y agregue los detalles de los productos vendidos.</p>
+          </div>
+          <div class="d-flex" style="gap: 90px;"> <!-- Cambié gap a 20px para más separación -->
+            <a href="menu.html" class="btn" role="button">Volver</a>
+            <a href="index.html" class="btn" role="button">Cerrar sesión</a>
+          </div>
+        </div>
+
+        <form method="post" action="#" class="needs-validation" novalidate id="ventaForm">
+          <input type="hidden" name="idOrdenVenta" value="">
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <i class="input-icon uil uil-user"></i>
+                <select class="form-style" name="idCliente" id="idCliente" required>
+                  <option value="">Seleccione cliente (FK)</option>
+                  <option value="1">Cliente: Juan Pérez</option>
+                  <option value="2">Cliente: Empresa S.A.</option>
+                </select>
+              </div>
+
+              <div class="form-group mt-3">
+                <i class="input-icon uil uil-calendar-alt"></i>
+                <input class="form-style" type="date" name="fecha" required>
+              </div>
+
+              <div class="form-group mt-3">
+                <i class="input-icon uil uil-file-check"></i>
+                <select class="form-style" name="estado" required>
+                  <option value="">Estado</option>
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="Confirmada">Confirmada</option>
+                  <option value="Cancelada">Cancelada</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <h5 class="panel-title" style="margin-top:0;font-size:16px;">Detalles de la venta</h5>
+              <p class="panel-sub">Agregar productos, cantidad y precio unitario</p>
+
+              <div id="itemsWrap">
+                <div class="d-flex gap-2 mb-2 align-items-start item-row">
+                  <select class="form-style" name="idProducto[]" style="flex:1" required>
+                    <option value="">Producto (FK)</option>
+                    <option value="1">Camiseta básica</option>
+                    <option value="2">Jean bota recta</option>
+                    <option value="3">Pantaloneta sport</option>
+                  </select>
+                  <input class="form-style" type="number" name="cantidad[]" placeholder="Cant." min="1" style="width:90px" required oninput="updateTotal()">
+                  <input class="form-style" type="number" name="precioUnitario[]" placeholder="Precio" min="0" step="0.01" style="width:120px" required oninput="updateTotal()">
+                  <button type="button" class="btn" style="height:44px" onclick="removeItem(this)">-</button>
+                </div>
+              </div>
+
+              <div class="mt-2">
+                <div class="d-flex gap-2" style="gap: 15px;"> <!-- Aumentar el espacio entre botones -->
+                  <button type="button" class="btn" onclick="addItem()">Agregar producto</button>
+                  <button type="button" class="btn" onclick="updateTotal(); alert('Total: ' + document.getElementById('totalVenta').textContent)">Calcular total</button>
+                </div>
+              </div>
+
+              <div class="mt-3">
+                <p style="color:#c4c3ca;margin:0">Total: <strong id="totalVenta">$0.00</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 d-flex flex-wrap gap-2">
+            <button type="submit" class="btn">Guardar venta</button>
+            <button type="reset" class="btn" style="background:#1f2029;color:#ffeba7;border:1px solid rgba(255,235,167,0.06)" onclick="updateTotal()">Limpiar</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){ 'use strict'
+      // submit: muestra alert con total (usa formato sin $)
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms).forEach(function(form){
+        form.addEventListener('submit', function(event){
+          event.preventDefault()
+          event.stopPropagation()
+
+          // recalcula y obtiene total (sin $)
+          updateTotal()
+          let totalText = (document.getElementById('totalVenta').textContent || '$0.00').replace('$','').trim()
+
+          const a = document.createElement('a')
+          a.className = 'menu-tile'
+          a.href = '#'
+          a.setAttribute('role','button')
+          a.style.display = 'none'
+          a.setAttribute('onclick', "alert('Se registró su venta con total: $" + totalText + "')")
+          document.body.appendChild(a)
+          a.click()
+          a.remove()
+
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })();
+
+    function addItem(){
+      const wrap = document.getElementById('itemsWrap')
+      const div = document.createElement('div')
+      div.className = 'd-flex gap-2 mb-2 align-items-start item-row'
+      div.innerHTML = `
+        <select class="form-style" name="idProducto[]" style="flex:1" required>
+          <option value="">Producto (FK)</option>
+          <option value="1">Camiseta básica</option>
+          <option value="2">Jean bota recta</option>
+          <option value="3">Pantaloneta sport</option>
+        </select>
+        <input class="form-style" type="number" name="cantidad[]" placeholder="Cant." min="1" style="width:90px" required>
+        <input class="form-style" type="number" name="precioUnitario[]" placeholder="Precio" min="0" step="0.01" style="width:120px" required>
+        <button type="button" class="btn" style="height:44px" onclick="removeItem(this)">-</button>`
+      wrap.appendChild(div)
+      updateTotal()
+    }
+
+    function removeItem(btn){
+      const row = btn.closest('.item-row')
+      if (row) row.remove()
+      updateTotal()
+    }
+
+    // Delegación: escucha en el contenedor cualquier cambio en inputs/selecciones relevantes
+    document.addEventListener('DOMContentLoaded', function(){
+      const wrap = document.getElementById('itemsWrap')
+      if (wrap){
+        const handler = function(e){
+          const t = e.target
+          if (!t) return
+          if (t.matches('input[name="cantidad[]"], input[name="precioUnitario[]"], select[name="idProducto[]"]')){
+            updateTotal()
+          }
+        }
+        wrap.addEventListener('input', handler)
+        wrap.addEventListener('change', handler)
+        wrap.addEventListener('keyup', handler)
+      }
+      updateTotal()
+    })
+
+    function parseNumberSafe(value){
+      // normaliza: elimina espacios, quita separador de miles (puntos), convierte coma decimal a punto
+      if (value === null || value === undefined) return 0
+      let s = String(value).trim()
+      if (s === '') return 0
+      s = s.replace(/\s+/g,'')       // quitar espacios
+      s = s.replace(/\./g,'')        // quitar puntos (posibles separadores de miles)
+      s = s.replace(/,/g,'.')        // coma -> punto decimal
+      const n = parseFloat(s)
+      return isNaN(n) ? 0 : n
+    }
+
+    function updateTotal(){
+      const cantidades = Array.from(document.getElementsByName('cantidad[]'))
+      const precios = Array.from(document.getElementsByName('precioUnitario[]'))
+      let total = 0
+      for (let i=0;i<Math.max(cantidades.length, precios.length); i++){
+        const q = cantidades[i] ? parseNumberSafe(cantidades[i].value) : 0
+        // si cantidad está vacía asumimos 1 (para sumar solo los precios si eso es lo que quieres)
+        const cantidadFinal = q === 0 ? 1 : q
+        const p = precios[i] ? parseNumberSafe(precios[i].value) : 0
+        total += cantidadFinal * p
+      }
+      const el = document.getElementById('totalVenta')
+      if (el) el.textContent = '$' + total.toFixed(2)
+    }
+  </script>
+</body>
+</html>

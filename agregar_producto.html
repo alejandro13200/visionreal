@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Agregar producto - Webleb</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v2.1.9/css/unicons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="section full-height">
+    <div class="container panel-wrap">
+      <div class="panel-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h4 class="panel-title mb-0">Agregar nuevo producto</h4>
+            <p class="panel-sub mb-0">Rellena los datos para añadir un producto al inventario</p>
+          </div>
+          <div class="d-flex" style="gap: 20px;"> <!-- Cambié gap a 20px para más separación -->
+            <a href="menu.html" class="btn" role="button">Volver</a>
+            <a href="index.html" class="btn" role="button">Cerrar sesión</a>
+          </div>
+        </div>
+
+        <form method="post" action="#" class="needs-validation" novalidate>
+          <input type="hidden" name="idProducto" value="" />
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <i class="input-icon uil uil-tag"></i>
+                <input class="form-style" type="text" id="nombre" name="nombre" placeholder="Nombre del producto" required>
+              </div>
+
+              <div class="form-group mt-3">
+                <i class="input-icon uil uil-list-ul"></i>
+                <input class="form-style" type="text" id="categoria" name="categoria" placeholder="Categoría" required>
+              </div>
+
+              <div class="form-group mt-3">
+                <i class="input-icon uil uil-box"></i>
+                <input class="form-style" type="text" id="tipo" name="tipo" placeholder="Tipo" required>
+              </div>
+
+              <div class="form-group mt-3">
+                <i class="input-icon uil uil-ruler-combined"></i>
+                <input class="form-style" type="text" id="talla" name="talla" placeholder="Talla">
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <i class="input-icon uil uil-palette"></i>
+                <input class="form-style" type="text" id="color" name="color" placeholder="Color">
+              </div>
+
+              <div class="form-group mt-3">
+                <i class="input-icon uil uil-analytics"></i>
+                <input class="form-style" type="text" id="material" name="material" placeholder="Material">
+              </div>
+
+              <div class="form-group mt-3">
+                <i class="input-icon uil uil-dollar-sign"></i>
+                <input class="form-style" type="number" id="precioVenta" name="precioVenta" placeholder="Precio de venta" min="0" step="0.01" required>
+              </div>
+
+              <div class="form-group mt-3">
+                <i class="input-icon uil uil-layer-group"></i>
+                <div class="d-flex gap-2">
+                  <input class="form-style" type="number" id="stockMaximo" name="stockMaximo" placeholder="Stock Máximo" min="0">
+                  <input class="form-style" type="number" id="stockMinimo" name="stockMinimo" placeholder="Stock Mínimo" min="0">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 d-flex flex-wrap gap-2">
+            <button type="submit" class="btn">Guardar producto</button>
+            <button type="reset" class="btn" style="background:#1f2029;color:#ffeba7;border:1px solid rgba(255,235,167,0.06)">Limpiar</button>
+            <a href="menu.html" class="btn" role="button" style="background:#1f2029;color:#ffeba7;border:1px solid rgba(255,235,167,0.06)">Cancelar</a>
+          </div>
+        </form>
+
+        <div class="mt-4" style="height:36px"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // validación básica (opcional)
+    (function(){ 'use strict'
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms).forEach(function(form){
+        form.addEventListener('submit', function(event){
+          if (!form.checkValidity()) { event.preventDefault(); event.stopPropagation(); }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+  </script>
+</body>
+</html>
